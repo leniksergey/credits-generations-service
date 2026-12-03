@@ -8,6 +8,8 @@
 docker compose up --build        # API на http://localhost:8000, документация: /docs
 ```
 
+![Swagger](docs/Swagger.png)
+
 ## Тесты
 
 Тесты идут против настоящего PostgreSQL (база `app_test`, создаётся автоматически):
@@ -15,6 +17,8 @@ docker compose up --build        # API на http://localhost:8000, докуме�
 ```bash
 docker compose --profile test run --rm tests
 ```
+
+![Тесты](docs/tests.png)
 
 Без Docker: поднять свой PostgreSQL и выполнить
 `DATABASE_URL=postgresql+psycopg2://user:pass@localhost/app_test pytest -q`
@@ -36,6 +40,10 @@ curl -X POST localhost:8000/generations -H 'content-type: application/json' -d '
 curl -X POST localhost:8000/generations/1/complete -H 'content-type: application/json' -d '{"ok":false}'
 curl 'localhost:8000/balance?user_id=u1'
 ```
+
+Пример баланса после пополнения, списания и возврата при ошибке провайдера:
+
+![Баланс](docs/balance.png)
 
 ## Как устроено
 
